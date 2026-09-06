@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SetType {
+  BOOSTER
+  STORY_BOOSTER
+  MANGA_BOOSTER
+  STARTER_DECK
+  PROMO
+  EVENT_PACK
+}
+
+enum CardType {
+  LEADER
+  BATTLE
+  EXTRA
+  ENERGY_MARKER
+}
+
+enum CardSide {
+  FRONT
+  BACK
+}
+
+model Set {
+  id                 Int         @id @default(autoincrement())
+  code               String      @unique
+  name               String
+  type               SetType
+  officialCategoryId Int         @unique
+  expectedCardCount  Int?
+  cards              Card[]
+  listedImages       CardImage[]
+}
+
+model Card {
+  id           Int         @id @default(autoincrement())
+  cardNo       String      @unique
+  digitalCode  String?
+  setId        Int
+  set          Set         @relation(fields: [setId], references: [id])
+  rarity       String?
+  cardType     CardType
+  obtainedFrom String?
+  updatedAt    DateTime    @updatedAt
+  faces        CardFace[]
+  images       CardImage[]
+
+  @@index([setId])
+}
+
+model CardFace {
+  id            Int         @id @default(autoincrement())
+  cardId        Int
+  card          Card        @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  side          CardSide
+  name          String
+  color         String?
+  cost          Int?
+  specifiedCost String[]
+  power         Int?
+  comboPower    Int?
+  skills        String[]
+  traits        FaceTrait[]
+
+  @@unique([cardId, side])
+}
+
+model Trait {
+  id    Int         @id @default(autoincrement())
+  name  String      @unique
+  faces FaceTrait[]
+}
+
+model FaceTrait {
+  faceId  Int
+  face    CardFace @relation(fields: [faceId], references: [id], onDelete: Cascade)
+  traitId Int
+  trait   Trait    @relation(fields: [traitId], references: [id], onDelete: Cascade)
+
+  @@id([faceId, traitId])
+}
+
+model CardImage {
+  id        Int      @id @default(autoincrement())
+  cardId    Int
+  card      Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  side      CardSide
+  variant   String
+  sourceUrl String
+  localPath String?
+
+  // Il set che ha dichiarato questa stampa nella propria lista, distinto dal
+  // set d'appartenenza della carta (`Card.setId`): una carta appartiene a un
+  // set solo, ma le sue stampe possono essere state pubblicate altrove (es.
+  // un promo). Nullable: il backfill avviene ri-eseguendo l'ingestion.
+  listedInSetId Int?
+  listedInSet   Set? @relation(fields: [listedInSetId], references: [id])
+
+  // Posizione di questa stampa nella lista ufficiale del set che l'ha
+  // dichiarata (`listedInSetId`), in ordine di documento. La lista ufficiale
+  // e gia corretta cosi com'e — mischia prefissi, mette una _p1 subito dopo
+  // la sua canonica, e non e mai in ordine di numero di carta — quindi non va
+  // ricalcolata: va solo preservata. Nullable: il backfill avviene
+  // ri-eseguendo l'ingestion.
+  posizione Int?
+
+  @@unique([cardId, side, variant])
+  @@index([listedInSetId, posizione])
+}

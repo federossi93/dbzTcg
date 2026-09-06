@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@theme {
+    --color-bg: #0e1116;
+    --color-surface: #141922;
+    --color-surface-2: #1a212c;
+    --color-surface-3: #1f2733;
+    --color-placeholder: #242c39;
+    --color-border: #232a36;
+    --color-border-strong: #2c3543;
+    --color-text: #e9edf2;
+    --color-text-secondary: #c3ccd8;
+    --color-text-muted: #8b95a5;
+    --color-text-dim: #6f7a8a;
+    --color-text-faint: #4d5867;
+    --color-accent: #f26b1d;
+    --color-accent-hover: #ff8b45;
+    --color-accent-soft: #2a1c12;
+    /* next/font genera un nome di famiglia con hash: il nome letterale
+       "Barlow Condensed" non risolverebbe nulla. */
+    --font-display: var(--font-barlow-condensed), system-ui, sans-serif;
+    --font-body: var(--font-barlow), system-ui, sans-serif;
+}
+
+body{
+    background-color: var(--color-bg);
+    font-family: var(--font-barlow), system-ui, sans-serif;
+}
+
+/* Larghezza massima condivisa da navbar e contenuto: su un monitor grande la
+   griglia smette di allargarsi invece di gonfiare ogni carta all'infinito. */
+.shell{
+    width: 90%;
+    max-width: 1800px;
+    margin-inline: auto;
+}
+
+/* Bollini rarita: imitano la stampa a caldo delle carte originali — sfumatura
+   metallica piu un riflesso interno. Colore per tier, cosi la rarita si legge
+   a colpo d'occhio in una griglia da 200 carte. */
+.rarity{
+    font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    padding: 4px 7px 3px;
+    border-radius: 4px;
+    color: #10131a;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 1px 2px rgb(0 0 0 / 0.45);
+}
+.rarity-c   { background: linear-gradient(150deg, #9aa6b4, #6a7583 55%, #8792a1); }
+.rarity-uc  { background: linear-gradient(150deg, #eef4fb, #a8b6c8 55%, #d3dde9); }
+.rarity-r   { background: linear-gradient(150deg, #ffe58f, #d3a02b 55%, #f5cb62); color: #2a1c05; }
+.rarity-sr  { background: linear-gradient(150deg, #ffc266, #e0691a 52%, #ffa14d); color: #2a1405; }
+.rarity-scr { background: linear-gradient(100deg, #ff9a9a, #ffd76a 24%, #8ce4a5 46%, #7cc7ff 70%, #c9a6ff 92%); }
+.rarity-l   { background: linear-gradient(150deg, #ff7a6b, #b02116 55%, #e04b32); color: #fff5f2; }
+.rarity-pr  { background: linear-gradient(150deg, #c4aeff, #5f36cf 55%, #9d80f2); color: #f6f2ff; }
+
+/* Art alternativa: contorno, non foil. Non e' una rarita e non deve sembrarlo. */
+.alt-chip{
+    font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    padding: 3px 6px 2px;
+    border-radius: 4px;
+    color: var(--color-accent-hover);
+    background: var(--color-accent-soft);
+    border: 1px solid color-mix(in oklab, var(--color-accent) 55%, transparent);
+}
+
+/* Chip di filtro: lo stato attivo vive in `aria-pressed`, una volta sola —
+   lo legge lo screen reader e lo legge il CSS, senza una classe parallela da
+   tenere in sincronia. */
+.chip{
+    font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    transition: border-color .15s, color .15s, background-color .15s;
+    cursor: pointer;
+}
+.chip:hover{ color: var(--color-text); border-color: var(--color-text-faint); }
+.chip[aria-pressed="true"]{
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-hover);
+}
+.chip:focus-visible{ outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* Pallino colore: il colore della carta si riconosce prima della parola. */
+.chip-dot{
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+
+/* Carta in collezione: bagliore verde, non un semplice contorno — a colpo
+   d'occhio su una griglia di duecento carte il glow si distingue dal ring
+   grigio di default anche in visione periferica. */
+.posseduta{
+    box-shadow: 0 0 0 2px #3ddc84, 0 0 18px -2px rgb(61 220 132 / 0.55);
+}
+
+/* Il segnaposto di un'immagine che sta arrivando: un riflesso che attraversa
+   il rettangolo, così un riquadro ancora vuoto si distingue da uno rimasto
+   vuoto. Si muove con `transform`, che il compositore gestisce senza
+   ridisegnare nulla: con sessanta riquadri in griglia è la differenza fra
+   gratis e caro. Sparisce appena l'immagine è caricata. */
+.segnaposto{
+    position: relative;
+    overflow: hidden;
+}
+.segnaposto::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* Sotto TUTTO: il riflesso riempie l'attesa, non vela la carta
+       nell'istante fra il primo disegno e l'`onLoad` che lo spegne, e
+       soprattutto non si mette fra il puntatore e i pulsanti dell'hover.
+       Negativo e non zero: alzare l'immagine per scavalcarlo aveva coperto
+       i pulsanti, che sono `absolute` senza z-index. */
+    z-index: -1;
+    background: linear-gradient(
+        100deg,
+        transparent 20%,
+        rgb(255 255 255 / 0.05) 45%,
+        rgb(255 255 255 / 0.08) 50%,
+        rgb(255 255 255 / 0.05) 55%,
+        transparent 80%
+    );
+    transform: translateX(-100%);
+    animation: scorre 1.4s ease-in-out infinite;
+}
+
+@keyframes scorre{
+    to{ transform: translateX(100%); }
+}
+
+/* Chi ha chiesto meno animazioni non deve vedere sessanta riflessi che
+   scorrono: resta una velatura ferma, che il suo lavoro lo fa comunque. */
+@media (prefers-reduced-motion: reduce){
+    .segnaposto::after{
+        animation: none;
+        transform: none;
+        background: rgb(255 255 255 / 0.04);
+    }
+}
+
+/* Pulsanti sopra l'illustrazione: traslucidi per non coprire l'art, con
+   sfocatura dietro perché restino leggibili su qualunque sfondo di carta. */
+.azione-carta{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    color: #fff;
+    background: rgb(12 16 22 / 0.62);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    backdrop-filter: blur(6px);
+    transition: background-color .15s, border-color .15s, color .15s;
+    cursor: pointer;
+}
+.azione-carta:hover{ background: rgb(12 16 22 / 0.85); border-color: rgb(255 255 255 / 0.5); }
+.azione-carta:focus-visible{ outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.azione-carta[aria-pressed="true"]{
+    background: rgb(20 92 55 / 0.85);
+    border-color: #3ddc84;
+    color: #8df0b6;
+}
+
+/* Modale del dettaglio: <dialog> nativo, quindi Esc, focus trap e backdrop
+   arrivano dal browser. Qui si toglie solo la cornice di default. */
+.modale{
+    /* La preflight di Tailwind azzera il margin di ogni elemento, compreso il
+       `margin: auto` con cui il browser centra un dialog modale: senza questa
+       riga la scheda si incolla in alto a sinistra. */
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    /* Misura fissa, non adattata al contenuto: girando un Leader fra il lato
+       normale e l'Awakened cambia la lunghezza delle abilità, e una modale che
+       si ridimensiona sotto al puntatore fa perdere il segno di dove si stava
+       leggendo. Lo spazio in eccesso su una carta breve costa meno del salto. */
+    width: min(1180px, 94vw);
+    height: min(780px, 92vh);
+}
+.modale::backdrop{ background: rgb(6 8 12 / 0.72); backdrop-filter: blur(3px); }
+
+@media (prefers-reduced-motion: reduce){
+    *{ transition-duration: 0.01ms !important; }
+}
+
+/* Etichette delle abilità: stessa forma e stesso colore che hanno stampati
+   sulla carta — piastrina con gli angoli smussati, testo bianco in grassetto.
+   Sulle carte il colore raggruppa le abilità per famiglia, quindi qui non è
+   decorazione: è la stessa informazione, riprodotta. */
+.etichetta{
+    display: inline-block;
+    padding: 2px 7px 1px;
+    margin-right: 2px;
+    font-weight: 700;
+    font-size: 0.92em;
+    color: #fff;
+    clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+    white-space: nowrap;
+}
+.etichetta-auto        { background: #3f6fc4; }
+.etichetta-attiva      { background: #e0900f; }
+.etichetta-permanente  { background: #d4459b; }
+.etichetta-condizione  { background: #e0455e; }
+.etichetta-chiave      { background: #8b4bb0; }
+
+/* Il testo fra parentesi è promemoria di regolamento, non effetto: sulle
+   carte è stampato in corsivo, e la stessa distinzione serve anche qui. */
+.promemoria{ font-style: italic; color: var(--color-text-muted); }

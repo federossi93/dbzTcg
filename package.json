@@ -1,0 +1,48 @@
+{
+  "name": "dbztcg",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "oxlint --disable-nested-config",
+    "test": "vitest run",
+    "ingest:sets": "tsx scripts/scraper/ingest-sets.ts",
+    "ingest:cards": "tsx scripts/scraper/ingest-cards.ts",
+    "ingest:details": "tsx scripts/scraper/ingest-details.ts",
+    "ingest:codes": "tsx scripts/scraper/ingest-digital-codes.ts",
+    "ingest:images": "tsx scripts/scraper/download-images.ts",
+    "verify": "tsx scripts/scraper/verify.ts",
+    "ingest": "npm run ingest:sets && npm run ingest:cards && npm run ingest:details && npm run ingest:codes && npm run ingest:images && npm run verify",
+    "backup": "mkdir -p backups && docker compose exec -T db pg_dump -U dbztcg dbztcg > backups/dbztcg-$(date +%F).sql",
+    "traduzioni:mancanti": "tsx scripts/traduzioni/mancanti.ts",
+    "traduzioni:applica": "tsx scripts/traduzioni/applica.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.0",
+    "@prisma/client": "7.10.0",
+    "cheerio": "^1.2.0",
+    "lucide-react": "^1.41.0",
+    "next": "^16.3.4",
+    "pg": "^8.23.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "sharp": "0.35.4",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^24.13.3",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "dotenv": "^17.4.2",
+    "oxlint": "^1.75.0",
+    "prisma": "7.10.0",
+    "tsx": "^4.23.13",
+    "typescript": "~6.0.2",
+    "vitest": "^4.1.11"
+  }
+}
