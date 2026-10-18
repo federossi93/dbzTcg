@@ -34,3 +34,5 @@ src/generated
 .env
 tsconfig.tsbuildinfo
 backups/
+.vercel
+.env*
