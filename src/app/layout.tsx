@@ -21,7 +21,14 @@ const barlowCondensed = Barlow_Condensed({
 // la lingua solo se calcolati per richiesta.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await testiServer()
-  return { title: t.meta.titolo, description: t.meta.descrizione, icons: { icon: '/favicon.svg' } }
+  return {
+    title: t.meta.titolo,
+    description: t.meta.descrizione,
+    icons: { icon: '/favicon.svg' },
+    // L'immagine arriva da `opengraph-image.tsx`; `metadataBase` non serve su
+    // Vercel (usa l'URL del deploy), va impostato solo con un dominio proprio.
+    openGraph: { title: t.meta.titolo, description: t.meta.descrizione, type: 'website' },
+  }
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
