@@ -18,9 +18,12 @@
     "ingest": "npm run ingest:sets && npm run ingest:cards && npm run ingest:details && npm run ingest:codes && npm run ingest:images && npm run verify",
     "backup": "mkdir -p backups && docker compose exec -T db pg_dump -U dbztcg dbztcg > backups/dbztcg-$(date +%F).sql",
     "traduzioni:mancanti": "tsx scripts/traduzioni/mancanti.ts",
-    "traduzioni:applica": "tsx scripts/traduzioni/applica.ts"
+    "traduzioni:applica": "tsx scripts/traduzioni/applica.ts",
+    "upload:r2": "tsx --env-file=.env.local scripts/upload-r2.ts",
+    "switch:host": "tsx --env-file=.env.local scripts/switch-image-host.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1152.0",
     "@prisma/adapter-pg": "7.10.0",
     "@prisma/client": "7.10.0",
     "cheerio": "^1.2.0",

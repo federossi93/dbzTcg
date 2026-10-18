@@ -12,9 +12,12 @@ const nextConfig: NextConfig = {
     // Un file scaricato non cambia mai: la variante ottimizzata puo essere
     // memorizzata per sempre, cosi il costo di conversione e una tantum.
     minimumCacheTTL: 31536000,
-    // In produzione le carte stanno su Vercel Blob (`CardImage.localPath` e un
-    // URL assoluto); in locale sono ancora file sotto /cards.
-    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
+    // In produzione le carte stanno su Cloudflare R2 (`CardImage.localPath` e un
+    // URL assoluto; Blob resta consentito finche il database non e migrato); in locale sono ancora file sotto /cards.
+    remotePatterns: [
+      { protocol: 'https', hostname: '*.public.blob.vercel-storage.com' },
+      { protocol: 'https', hostname: 'pub-d429f268d7ad42bdb54afe45b0bf97c8.r2.dev' },
+    ],
     // Next 16 accetta solo le qualità dichiarate qui (default: 75) e avvisa a
     // OGNI richiesta per quelle non elencate. La griglia chiede 70; teniamo
     // anche 75 perché è il default di <Image> quando la prop viene omessa, e 85
