@@ -49,7 +49,7 @@ export default function ElencoMazzi({ leader }: { leader: Pick<Leader, 'cardNo' 
                   <Link href={`/decks/${m.id}`} className="flex min-w-0 flex-1 items-center gap-3 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]">
                     <span className="relative flex aspect-[63/88] w-20 shrink-0 items-center justify-center overflow-hidden rounded bg-[var(--color-placeholder)] ring-1 ring-[var(--color-border-strong)] lg:w-24">
                       {scelto?.immagine ? (
-                        <Image src={scelto.immagine} alt={`${scelto.cardNo} ${scelto.nome}`} fill sizes="(min-width: 1024px) 96px, 80px" className="object-contain" />
+                        <Image src={scelto.immagine} alt={`${scelto.cardNo} ${scelto.nome}`} fill sizes="(min-width: 1024px) 96px, 80px" quality={85} className="object-contain" />
                       ) : (
                         <ImageOff size={28} aria-hidden="true" className="text-[var(--color-text-faint)]" />
                       )}

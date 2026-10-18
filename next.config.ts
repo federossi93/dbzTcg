@@ -14,8 +14,9 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 31536000,
     // Next 16 accetta solo le qualità dichiarate qui (default: 75) e avvisa a
     // OGNI richiesta per quelle non elencate. La griglia chiede 70; teniamo
-    // anche 75 perché è il default di <Image> quando la prop viene omessa.
-    qualities: [70, 75],
+    // anche 75 perché è il default di <Image> quando la prop viene omessa, e 85
+    // per le miniature dei mazzi, piccole e dense di testo: a 70 si impastano.
+    qualities: [70, 75, 85],
   },
 }
 

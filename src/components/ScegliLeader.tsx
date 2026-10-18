@@ -87,7 +87,7 @@ export default function ScegliLeader({
             >
               <span className="relative block aspect-[63/88] w-full bg-[var(--color-placeholder)]">
                 {l.immagine ? (
-                  <Image src={l.immagine} alt={`${l.cardNo} ${l.nome}`} fill sizes="100px" className="object-cover" />
+                  <Image src={l.immagine} alt={`${l.cardNo} ${l.nome}`} fill sizes="100px" quality={85} className="object-cover" />
                 ) : null}
               </span>
             </button>

@@ -154,7 +154,7 @@ export default function PoolCarte({
                       alt={`${c.cardNo} ${c.nome}`}
                       fill
                       sizes="(max-width: 640px) 30vw, 200px"
-                      quality={70}
+                      quality={85}
                       className="object-cover"
                     />
                   ) : null}

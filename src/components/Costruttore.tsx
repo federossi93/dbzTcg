@@ -360,7 +360,7 @@ function Faccia({
         onClick={(e) => apriDettagli(cardNo, e.currentTarget, retro)}
         className="relative block aspect-[63/88] w-14 overflow-hidden rounded bg-[var(--color-placeholder)] ring-1 ring-[var(--color-border-strong)] focus:ring-[var(--color-accent)] focus:outline-none lg:w-16"
       >
-        {immagine ? <Image src={immagine} alt="" fill sizes="(min-width: 64rem) 64px, 56px" className="object-cover" /> : null}
+        {immagine ? <Image src={immagine} alt="" fill sizes="(min-width: 64rem) 64px, 56px" quality={85} className="object-cover" /> : null}
       </button>
       <span className="font-display mt-1 block text-center text-[10px] uppercase tracking-[0.1em] text-[var(--color-text-dim)]">
         {etichetta}
