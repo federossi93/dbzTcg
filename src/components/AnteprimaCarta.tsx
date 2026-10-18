@@ -9,9 +9,9 @@ import { useTesti } from '@/lib/lingua'
 import { posiziona } from '@/lib/anteprima'
 import type { FacciaCarta, SchedaCarta } from '@/lib/queries/carta'
 
-export const LARGHEZZA = 1120
+export const LARGHEZZA = 840
 /** Solo la stima del primo fotogramma: l'altezza vera si misura e si corregge. */
-const ALTEZZA_STIMATA = 610
+const ALTEZZA_STIMATA = 460
 
 /** Il ritardo prima di aprire: sotto, scorrere il pool sarebbe uno sfarfallio. */
 const RITARDO = 180
@@ -105,9 +105,9 @@ function AnteprimaCarta({ cardNo, ancora, retro, modale = false }: { cardNo: str
   // numero di serie e il tipo, che appartengono alla carta e non alla faccia.
   const faccia: FacciaCarta = (retro && scheda.retro) || scheda
 
-  // Sui portatili resta proporzionato alla viewport; 1120px e solo il tetto
+  // Sui portatili resta proporzionato alla viewport; 840px e solo il tetto
   // per i monitor grandi.
-  const larghezza = Math.min(LARGHEZZA, window.innerWidth * 0.7)
+  const larghezza = Math.min(LARGHEZZA, window.innerWidth * 0.55)
   const { sinistra, alto } = posiziona(ancora, { larghezza, altezza }, {
     larghezza: window.innerWidth,
     altezza: window.innerHeight,
@@ -121,23 +121,23 @@ function AnteprimaCarta({ cardNo, ancora, retro, modale = false }: { cardNo: str
       role={modale ? undefined : 'tooltip'}
       className={modale
         ? 'flex flex-col gap-4 p-4 sm:flex-row'
-        : 'pointer-events-none fixed z-50 flex gap-6 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-surface-2)] p-6 shadow-2xl'}
+        : 'pointer-events-none fixed z-50 flex gap-4 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-surface-2)] p-4 shadow-2xl'}
       style={modale ? undefined : { left: sinistra, top: alto, width: larghezza }}
     >
-      <span className={`relative block aspect-[63/88] shrink-0 self-start overflow-hidden rounded bg-[var(--color-placeholder)] ${modale ? 'mx-auto w-[180px] max-w-full sm:w-[150px]' : 'w-[min(400px,calc((100dvh-72px)*63/88))] max-w-[40%]'}`}>
+      <span className={`relative block aspect-[63/88] shrink-0 self-start overflow-hidden rounded bg-[var(--color-placeholder)] ${modale ? 'mx-auto w-[180px] max-w-full sm:w-[150px]' : 'w-[min(300px,calc((100dvh-56px)*63/88))] max-w-[40%]'}`}>
         {faccia.immagine ? (
-          <Image src={faccia.immagine} alt="" fill sizes={modale ? '180px' : '400px'} unoptimized={modale} className="object-cover" />
+          <Image src={faccia.immagine} alt="" fill sizes={modale ? '180px' : '300px'} unoptimized={modale} className="object-cover" />
         ) : null}
       </span>
 
       <div className="min-w-0 flex-1">
-        <p className={`font-display break-words font-semibold text-[var(--color-text)] ${modale ? 'text-lg' : 'text-3xl'}`}>{faccia.nome}</p>
-        <p className={`font-display text-[var(--color-text-muted)] ${modale ? 'text-xs tracking-[0.08em]' : 'text-base'}`}>
+        <p className={`font-display break-words font-semibold text-[var(--color-text)] ${modale ? 'text-lg' : 'text-2xl'}`}>{faccia.nome}</p>
+        <p className={`font-display text-[var(--color-text-muted)] ${modale ? 'text-xs tracking-[0.08em]' : 'text-sm'}`}>
           {scheda.cardNo} · {TIPI_CARTA[scheda.tipo] ?? scheda.tipo}
           {faccia.colore ? ` · ${faccia.colore}` : ''}
         </p>
 
-        <p className={`mt-2 flex flex-wrap gap-4 text-[var(--color-text-secondary)] ${modale ? 'text-sm' : 'text-lg'}`}>
+        <p className={`mt-2 flex flex-wrap gap-4 text-[var(--color-text-secondary)] ${modale ? 'text-sm' : 'text-base'}`}>
           {faccia.costo !== null ? (
             <span>
               <span className="text-[var(--color-text-dim)]">{t.carta.costo}</span> {faccia.costo}
@@ -152,11 +152,11 @@ function AnteprimaCarta({ cardNo, ancora, retro, modale = false }: { cardNo: str
         </p>
 
         {faccia.tratti.length > 0 ? (
-          <p className={`mt-1 text-[var(--color-text-muted)] ${modale ? 'text-xs' : 'text-base'}`}>{faccia.tratti.join(' · ')}</p>
+          <p className={`mt-1 text-[var(--color-text-muted)] ${modale ? 'text-xs' : 'text-sm'}`}>{faccia.tratti.join(' · ')}</p>
         ) : null}
 
         {faccia.skills.length > 0 ? (
-          <div className={modale ? 'mt-3' : 'mt-4 [&_li]:text-lg'}>
+          <div className={modale ? 'mt-3' : 'mt-3 [&_li]:text-base'}>
             <RigheAbilita skills={faccia.skills} skillsIt={faccia.skillsIt} compatto={modale} />
           </div>
         ) : null}
