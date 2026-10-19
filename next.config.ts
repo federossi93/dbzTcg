@@ -15,7 +15,6 @@ const nextConfig: NextConfig = {
     // In produzione le carte stanno su Cloudflare R2 (`CardImage.localPath` e un
     // URL assoluto); in locale sono ancora file sotto /cards.
     remotePatterns: [
-      { protocol: 'https', hostname: 'pub-d429f268d7ad42bdb54afe45b0bf97c8.r2.dev' },
       { protocol: 'https', hostname: 'dbz-card.federicorossi.dev' },
     ],
     // Next 16 accetta solo le qualità dichiarate qui (default: 75) e avvisa a
